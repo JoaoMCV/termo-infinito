@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import random
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,7 +26,11 @@ WORDS = load_words()
 
 
 def normalize_word(value: str) -> str:
-    return value.strip().lower()
+    normalized = unicodedata.normalize("NFD", value.strip().lower())
+    return "".join(character for character in normalized if unicodedata.category(character) != "Mn")
+
+
+NORMALIZED_WORDS = {normalize_word(word) for word in WORDS}
 
 
 def validate_guess(guess: str, valid_words: set[str]) -> str:
@@ -44,23 +49,26 @@ def select_secret_word() -> str:
 
 
 def evaluate_guess(secret: str, guess: str) -> list[dict[str, str]]:
+    secret_normalized = normalize_word(secret)
+    guess_normalized = normalize_word(guess)
+
     result = ["absent"] * WORD_LENGTH
     remaining_letters: dict[str, int] = {}
 
-    for index, letter in enumerate(secret):
-        if guess[index] == letter:
+    for index, letter in enumerate(secret_normalized):
+        if guess_normalized[index] == letter:
             result[index] = "correct"
         else:
             remaining_letters[letter] = remaining_letters.get(letter, 0) + 1
 
-    for index, letter in enumerate(guess):
+    for index, letter in enumerate(guess_normalized):
         if result[index] == "correct":
             continue
         if remaining_letters.get(letter, 0) > 0:
             result[index] = "present"
             remaining_letters[letter] -= 1
 
-    return [{"letter": letter, "status": status} for letter, status in zip(guess, result, strict=True)]
+    return [{"letter": letter, "status": status} for letter, status in zip(guess_normalized, result, strict=True)]
 
 
 @dataclass(slots=True)

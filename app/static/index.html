@@ -8,13 +8,11 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="hero">
-      <div>
-        <p class="eyebrow">Termo Infinito</p>
-        <h1>Jogue rodadas sem fim e dispute o ranking</h1>
-        <p class="subtitle">Descubra a palavra, emende uma vitória na outra e veja seus acertos subirem no leaderboard.</p>
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>INFINITERMO</h1>
       </div>
-      <div class="status-card">
+      <div class="status-card compact-card">
         <label for="username">Seu nome</label>
         <div class="username-row">
           <input id="username" type="text" maxlength="32" placeholder="Digite seu nome">
@@ -30,12 +28,21 @@
           <h2>Rodada atual</h2>
           <div id="round-info" class="round-info">Sem sessão ativa</div>
         </div>
-        <div id="board" class="board" aria-live="polite"></div>
-        <div class="input-row">
-          <input id="guess-input" type="text" maxlength="5" placeholder="Digite sua palavra" disabled>
-          <button id="submit-guess" disabled>Enviar</button>
-        </div>
         <p id="message" class="message">Abra uma sessão para jogar.</p>
+        <div class="board-stage">
+          <div id="board" class="board" aria-live="polite"></div>
+          <div id="round-menu" class="round-menu" hidden>
+            <div class="round-menu-card">
+              <p id="round-menu-message" class="round-menu-message">Rodada concluída.</p>
+              <button id="next-round" class="submit-guess" type="button">Próxima rodada</button>
+            </div>
+          </div>
+        </div>
+        <div class="guess-strip" aria-label="Palpite atual">
+          <button id="clear-guess" class="ghost-button small-button" type="button" disabled>Limpar</button>
+          <div id="guess-tiles" class="guess-tiles" aria-label="Letras do palpite"></div>
+          <button id="submit-guess" class="submit-guess" disabled>Enviar</button>
+        </div>
       </section>
 
       <aside class="sidebar">
@@ -48,6 +55,10 @@
         </section>
       </aside>
     </main>
+
+    <section class="keyboard-panel">
+      <div id="keyboard" class="keyboard" aria-label="Teclado virtual"></div>
+    </section>
   </div>
 
   <script src="/static/app.js"></script>

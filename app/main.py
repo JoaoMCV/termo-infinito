@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app.game import MAX_ATTEMPTS, WORD_LENGTH, WORDS, evaluate_guess, select_secret_word, validate_guess
+from app.game import MAX_ATTEMPTS, NORMALIZED_WORDS, WORD_LENGTH, evaluate_guess, normalize_word, select_secret_word, validate_guess
 from app.storage import (
     create_session,
     get_leaderboard,
@@ -83,7 +83,7 @@ def submit_guess(request: GuessRequest) -> dict[str, object]:
     current_round = int(session["current_round"])
 
     try:
-        guess = validate_guess(request.guess, set(WORDS))
+        guess = validate_guess(request.guess, NORMALIZED_WORDS)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
 
@@ -91,7 +91,7 @@ def submit_guess(request: GuessRequest) -> dict[str, object]:
     feedback = evaluate_guess(secret, guess)
     record_guess(request.session_id, current_round, turn_number, guess, feedback)
 
-    won = guess == secret
+    won = normalize_word(guess) == normalize_word(secret)
     lost = turn_number >= MAX_ATTEMPTS and not won
     round_over: dict[str, object] | None = None
 
