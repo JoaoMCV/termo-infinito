@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termo Infinito</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Termo Infinito</p>
+        <h1>Jogue rodadas sem fim e dispute o ranking</h1>
+        <p class="subtitle">Descubra a palavra, emende uma vitória na outra e veja seus acertos subirem no leaderboard.</p>
+      </div>
+      <div class="status-card">
+        <label for="username">Seu nome</label>
+        <div class="username-row">
+          <input id="username" type="text" maxlength="32" placeholder="Digite seu nome">
+          <button id="start-session">Começar</button>
+        </div>
+        <p id="session-status" class="status-text">Pronto para começar.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel">
+        <div class="panel-head">
+          <h2>Rodada atual</h2>
+          <div id="round-info" class="round-info">Sem sessão ativa</div>
+        </div>
+        <div id="board" class="board" aria-live="polite"></div>
+        <div class="input-row">
+          <input id="guess-input" type="text" maxlength="5" placeholder="Digite sua palavra" disabled>
+          <button id="submit-guess" disabled>Enviar</button>
+        </div>
+        <p id="message" class="message">Abra uma sessão para jogar.</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="leaderboard-card">
+          <div class="panel-head">
+            <h2>Leaderboard</h2>
+            <button id="refresh-leaderboard" class="ghost-button">Atualizar</button>
+          </div>
+          <div id="leaderboard" class="leaderboard"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
